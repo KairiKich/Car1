@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Машинка</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.scene {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+
+.car {
+  position: absolute;
+  left: 0;
+  width: 180px;
+  height: 90px;
+  animation: drive 5s linear infinite;
+}
+
+@keyframes drive {
+  from {
+    left: 0;
+    transform: translateX(0);
+  }
+  to {
+    left: 100%;
+    transform: translateX(-100%);
+  }
+}
+
+
+.car-body {
+  position: absolute;
+  bottom: 17px;
+  left: 0;
+  width: 180px;
+  height: 43px;
+  background: #e53935;
+  border-radius: 20px 35px 9px 9px;
+}
+
+.car-top {
+  position: absolute;
+  bottom: 58px;
+  left: 43px;
+  width: 100px;
+  height: 37px;
+  background: #e53935;
+  border-radius: 45px 45px 0 0;
+}
+
+.window {
+  position: absolute;
+  bottom: 61px;
+  left: 56px;
+  width: 35px;
+  height: 28px;
+  background: #bdeaff;
+  border-radius: 25px 5px 0 0;
+}
+
+.window.second {
+  left: 96px;
+  border-radius: 5px 25px 0 0;
+}
+
+.wheel {
+  position: absolute;
+  bottom: 0;
+  width: 35px;
+  height: 35px;
+  background: #222;
+  border: 5px solid #444;
+  border-radius: 50%;
+  animation: spin 0.4s linear infinite;
+}
+
+.wheel::after {
+  content: "";
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  background: #ddd;
+  border-radius: 50%;
+  top: 7px;
+  left: 7px;
+}
+
+.wheel.one { left: 25px; }
+.wheel.two { right: 25px; }
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes drive {
+  from {
+    left: 0;
+    transform: translateX(0);
+  }
+  to {
+    left: 100%;
+    transform: translateX(-100%);
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="scene">
+  <div class="car">
+    <div class="car-top"></div>
+    <div class="window"></div>
+    <div class="window second"></div>
+    <div class="car-body"></div>
+    <div class="wheel one"></div>
+    <div class="wheel two"></div>
+  </div>
+</div>
+
+</body>
+</html>
